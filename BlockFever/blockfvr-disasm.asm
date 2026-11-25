@@ -50,14 +50,14 @@ RESET:
 ; Trajectory 1: 71.565 degrees
     DB $11,$01,$80,$01,$FF
 
-0012 BALL_TRAJECTORY_POINTER_TABLE:
+BALL_TRAJECTORY_POINTER_TABLE:
 ; IDX, DATA_PTR_HI/LO
     DB $01,$00,$0D
     DB $02,$00,$05
     DB $03,$00,$03
     DB $04,$00,$09
 
-001E PADDLE_COLLISION_TABLE:
+PADDLE_COLLISION_TABLE:
 ; IDX, BALL_SPEED, PADDLE_WIDTH, OUTER_QUADRANT_IDX, INNER_QUADRANT_IDX
     DB $00,$02,$18,$03,$02
     DB $01,$04,$18,$02,$02
@@ -65,35 +65,35 @@ RESET:
     DB $03,$05,$0C,$02,$02
     DB $04,$04,$09,$02,$02
 
-0037 PADDLE_COLLISION_TABLE_BOARD_2:
+PADDLE_COLLISION_TABLE_BOARD_2:
     DB $00,$02,$18,$03,$02
     DB $01,$04,$18,$02,$01
     DB $02,$04,$0C,$03,$02
     DB $03,$05,$0C,$02,$02
     DB $04,$04,$09,$03,$02
 
-0050 PADDLE_COLLISION_TABLE_BOARD_3:
+PADDLE_COLLISION_TABLE_BOARD_3:
     DB $00,$02,$18,$03,$02
     DB $01,$04,$18,$02,$01
     DB $02,$04,$0C,$04,$03
     DB $03,$05,$0C,$03,$02
     DB $04,$04,$09,$03,$02
 
-0069 PADDLE_COLLISION_SELECTOR_TABLE:
+PADDLE_COLLISION_SELECTOR_TABLE:
     DB $01,$00,$37
     DB $02,$00,$50
     DB $FF
 
-0070 LEFT_PADDLE_TILE_TABLE:
+LEFT_PADDLE_TILE_TABLE:
     DB $24,$25,$26,$27,$28,$29,$2A,$2B,$0E,$2C,$2D,$2E
 
-007C RIGHT_PADDLE_TILE_TABLE:
+RIGHT_PADDLE_TILE_TABLE:
     DB $39,$38,$37,$36,$35,$34,$33,$32,$31,$30,$2F,$24
 
-0088 SMALL_PADDLE_TILE_TABLE:
+SMALL_PADDLE_TILE_TABLE:
     DB $31,$3A,$3B,$27
 
-008C GLYPH_TABLE:
+GLYPH_TABLE:
 ; 0
 ; ------------------------------------------------
 ; ------xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx--
@@ -304,17 +304,17 @@ RESET:
 ; ------xxxxxxxxxxxxxxxx--------xxxxxxxxxxxxxxxx--
     DB $3E,$23,$22
 
-00B6 BLOCK_POINTS_TABLE:
+BLOCK_POINTS_TABLE:
     DB $01,$01,$02,$02,$04,$04,$08,$08
 
-00BE NUM_BALLS_DIP_TABLE:
+NUM_BALLS_DIP_TABLE:
 ; DIP Value, NUM_BALLS
     DB $18,$03
     DB $10,$04
     DB $08,$05
     DB $00,$06
 
-00C6 REPLAY_SCORE_DIP_TABLE:
+REPLAY_SCORE_DIP_TABLE:
 ; DIP Value, REPLAY_SCORE_LO, REPLAY_SCORE_HI
     DB $06,$00,$04                     ; 400 pts
     DB $04,$00,$08                     ; 800 pts
@@ -325,16 +325,16 @@ RESET:
 ;   packed GAME_TYPE glyph + space glyph
 ;   GAME_TYPE_OFFSET (used for high scores)
 
-00D2 GAME_TYPE_A:
+GAME_TYPE_A:
     DB $BA,$00
 
-00D4 GAME_TYPE_B:
+GAME_TYPE_B:
     DB $CA,$02
 
-00D6 GAME_TYPE_C:
+GAME_TYPE_C:
     DB $DA,$04
 
-00D8 SERVE_DATA_TABLE:
+SERVE_DATA_TABLE:
     DB $B1,$42,$B4,$45,$80,$80
     DB $0F,$5A,$0F,$5D,$00,$80
     DB $B1,$62,$B4,$65,$80,$80
@@ -343,23 +343,23 @@ RESET:
     DB $0F,$6A,$0F,$6D,$00,$80
     DB $FF
 
-00FD INITIAL_PLAYER_STATE:
+INITIAL_PLAYER_STATE:
 ; Player 1
     DB $00,$10                         ; P1_BLOCKS_PTR
     DB $70,$10                         ; P1_HANDICAP_ROWS_PTR
-    DB $1E,$00
-    DB $12                             ; BLOCKS_BASE_COLUMN
-    DB $00
-    DB $70                             ; NORMAL_BLOCK_COUNT
+    DB $1E,$00                         ; P1_PADDLE_COLLISION_TABLE_PTR
+    DB $12                             ; P1_BLOCKS_BASE_COLUMN
+    DB $00                             ; P1_FORMATIONS_CLEARED
+    DB $70                             ; P1_NORMAL_BLOCK_COUNT
 ; Player 2
     DB $7E,$10                         ; P2_BLOCKS_PTR
     DB $EE,$10                         ; P2_HANDICAP_ROWS_PTR
-    DB $1E,$00
-    DB $12                             ; BLOCKS_BASE_COLUMN
-    DB $00
-    DB $70                             ; NORMAL_BLOCK_COUNT
+    DB $1E,$00                         ; P2_PADDLE_COLLISION_TABLE_PTR
+    DB $12                             ; P2_BLOCKS_BASE_COLUMN
+    DB $00                             ; P2_FORMATIONS_CLEARED
+    DB $70                             ; P2_NORMAL_BLOCK_COUNT
 
-010F PIXEL_TO_ROW_AND_OFFSET:
+PIXEL_TO_ROW_AND_OFFSET:
 ; Input:
 ;   A = pixel coordinate, e.g. PADDLE_LEFT_EDGE
 ; Output:
@@ -377,7 +377,7 @@ RESTORE_A:
     ADI $0C                            ; A += 12
     RET                                ; RETURN
 
-011D GET_BLOCK_AT_BALL_COORDS:
+GET_BLOCK_AT_BALL_COORDS:
 ; Input:
 ;   A = BALL_Y
 ;   C = BALL_X
@@ -430,7 +430,7 @@ GET_BALL_BLOCK:
 ESCAPE_BALL_BLOCK:
     RET
 
-0159 GET_BLOCK_PTR_AND_STATE:
+GET_BLOCK_PTR_AND_STATE:
 ; Input:
 ;   B = ROW_INDEX
 ;   C = SCREEN_VRAM_COLUMN
@@ -468,7 +468,7 @@ ESCAPE_BALL_BLOCK:
     MOV A,M                        ; A = BLOCK_STATE
     RET
 
-0170 SET_HANDICAP_ROW_AT_INDEX:
+SET_HANDICAP_ROW_AT_INDEX:
 ; Input:
 ;   B = ROW_INDEX
 ;   D = HANDICAP_ROW
@@ -491,7 +491,7 @@ ESCAPE_BALL_BLOCK:
     MOV M,D                        ; HANDICAP_ROW(PTR) = HANDICAP_ROW
     RET
 
-017D INIT_BLOCKS:
+INIT_BLOCKS:
 ; Input:
 ;   HL = BLOCKS_PTR
 ;   DE = HANDICAP_ROWS_PTR
@@ -543,7 +543,7 @@ INIT_HANDICAP_PAIR:
 EXIT_INIT_BLOCKS:
     RET                                ; RETURN
 
-01BF INIT_DISPLAY:
+INIT_DISPLAY:
 ; Clears video RAM and constructs the initial playfield display.
 ; Draws the left, right, and top walls, then draws both players'
 ; scores and remaining ball counts.
@@ -574,11 +574,11 @@ CLEAR_VRAM_HALF:
     MVI B,$1F                          ; VRAM_COLUMN = #1F
     CALL DRAW_TOP_OR_BOTTOM
 
-01E7 DRAW_SCORES_AND_BALLS:
+DRAW_SCORES_AND_BALLS:
     MVI C,$02                          ; SCORE_COUNTER = 2
     LXI D,$1145                        ; DATA_PTR = PLAYER_1_SCORE
     LXI H,$207A                        ; GLYPH_POSITION = P1_SCORE
-01EF DRAW_SCORE:
+DRAW_SCORE:
     CALL DRAW_4_GLYPHS
     LXI H,$213A                        ; GLYPH_POSITION = P2_SCORE
     DCR C                              ; if --SCORE_COUNTER != 0,
@@ -586,14 +586,14 @@ CLEAR_VRAM_HALF:
                                        ; else
     LXI H,$205C                        ; GLYPH_POSITION = P1_BALLS
     CALL DRAW_BALL_COUNT               ; returns to DRAW_BALL_COUNT for P2
-01FF DRAW_BALL_COUNT:
+DRAW_BALL_COUNT:
     LDAX D                             ; GLYPH = BALL_COUNT
     CALL DRAW_GLYPH_AND_ADVANCE
     INX D                              ; next player's BALL_COUNT
     LXI H,$21BC                        ; GLYPH_POSITION = P2_BALLS
     RET
 
-0208 DRAW_BOTTOM:
+DRAW_BOTTOM:
     MVI B,$00                          ; VRAM_COLUMN = #00
 DRAW_TOP_OR_BOTTOM:
 ; Input:
@@ -610,13 +610,13 @@ DRAW_TILE:
                                        ; else
     RET                                ; RETURN
 
-0218 CLEAR_BLOCK_DISPLAY_AREA:
+CLEAR_BLOCK_DISPLAY_AREA:
     MVI A,$0E                          ; ROW_INDEX = 14
     MVI C,$00                          ; TILE_VALUE = #00 (blank)
-021C CLEAR_NEXT_ROW:
+CLEAR_NEXT_ROW:
     MVI D,$14                          ; COLUMN_LOOP_COUNTER = 20
     MVI B,$06                          ; VRAM_COLUMN = 6
-0220 WRITE_NEXT_BLANK:
+WRITE_NEXT_BLANK:
     CALL WRITE_TILE_TO_VRAM
     INR B                              ; VRAM_COLUMN++
     DCR D                              ; if --COLUMN_LOOP_COUNTER != 0,
@@ -627,7 +627,7 @@ DRAW_TILE:
                                        ; else
     RET                                ; RETURN
 
-022D WRITE_TILE_TO_VRAM:
+WRITE_TILE_TO_VRAM:
 ; Input:
 ;   A = ROW_INDEX (1-15)
 ;   B = VRAM_COLUMN
@@ -658,7 +658,7 @@ STORE_TILE:
     POP PSW
     RET                                ; RETURN
 
-0241 DRAW_BLOCKS:
+DRAW_BLOCKS:
 ; Draws the current state of each block in the 14x8 array to the screen. #00
 ; is blank and #01 is a block 13 pixels wide by 6 pixels tall, with a 1-pixel
 ; gap on its left and a 2-pixel gap beneath it.
@@ -669,12 +669,12 @@ STORE_TILE:
     LXI D,$006F
     DAD D                              ; HL = ACTIVE_BLOCKS_PTR + $6F
     MVI E,$0E                          ; ROW_INDEX = #0E
-024A DRAW_BLOCK_ROW:
+DRAW_BLOCK_ROW:
     MVI D,$08                          ; COL_COUNTER = 8
     LDA $116F
     ADI $07                            ; adjust to top row of blocks
     MOV B,A                            ; VRAM_COLUMN = BLOCKS_BASE_COLUMN + 7
-0252 DRAW_BLOCK:
+DRAW_BLOCK:
     MOV C,M                            ; TILE_VALUE = BLOCK_STATE
     MOV A,E                            ; A = ROW_INDEX
     CALL WRITE_TILE_TO_VRAM
@@ -699,7 +699,7 @@ DRAW_SIDE:
                                        ; else
     RET                                ; RETURN
 
-026F UPDATE_HANDICAP_BLOCK_DISPLAY:
+UPDATE_HANDICAP_BLOCK_DISPLAY:
     MVI D,$01                          ; ROW_INDEX = 1
     MVI E,$0E                          ; ROW_LOOP_COUNTER = 14
 
@@ -708,14 +708,14 @@ DRAW_SIDE:
     MOV B,A                            ; VRAM_COLUMN = BASE_COLUMN + 5
 
     LHLD $116B                         ; HL = ACTIVE_HANDICAP_ROWS_PTR
-027C CHECK_NEXT_HANDICAP_BLOCK:
+CHECK_NEXT_HANDICAP_BLOCK:
     MOV A,M
     CPI $00                            ; if HANDICAP_ROWS(PTR) == FALSE,
     JZ NEXT_HANDICAP_BLOCK
                                        ; else
     MOV A,D                            ; A = ROW_INDEX
     CALL WRITE_TILE_TO_VRAM
-0286 NEXT_HANDICAP_BLOCK:
+NEXT_HANDICAP_BLOCK:
     INX H                              ; HANDICAP_ROWS_PTR++
     INR D                              ; ROW_INDEX++
     DCR E                              ; if --ROW_LOOP_COUNTER != 0,
@@ -723,7 +723,7 @@ DRAW_SIDE:
                                        ; else
     RET                                ; RETURN
 
-028D ROTATE_BLOCKS_RIGHT:
+ROTATE_BLOCKS_RIGHT:
     LHLD $1169                         ; HL = ACTIVE_BLOCKS_PTR
     SHLD $1172                         ; WORK_BLOCKS_PTR = ACTIVE_BLOCKS_PTR
 
@@ -762,7 +762,7 @@ ROTATE_NEXT_BLOCK_STATE:
                                        ; else
     RET                                ; RETURN
 
-02BF DRAW_HALF_SHIFTED_BLOCKS:
+DRAW_HALF_SHIFTED_BLOCKS:
     LXI H,$2032
     SHLD $1151                         ; BLOCK_SHIFT_VRAM_PTR = $2032
 
@@ -803,7 +803,7 @@ DRAW_RIGHT_WALL_PIECE:
                                        ; else
     RET                                ; RETURN
 
-02F4 DRAW_SHIFTED_BLOCK_ROW:
+DRAW_SHIFTED_BLOCK_ROW:
 ; Input:
 ;   DE = BLOCK_ROW_PTR (left row)
 ;   HL = BLOCK_ROW_PTR (right row)
@@ -851,7 +851,7 @@ DRAW_SHIFTED_BLOCK:
     STA $1152                          ; BLOCK_SHIFT_VRAM_PTR += #18 (next row)
     RET                                ; RETURN
 
-0321 DRAW_GAME_TYPE_AND_HIGH_SCORE:
+DRAW_GAME_TYPE_AND_HIGH_SCORE:
 ; Input:
 ;   DE = DATA_PTR
     LXI H,$20FC                        ; GLYPH_POSITION = GAME_TYPE
@@ -872,7 +872,7 @@ DRAW_SHIFTED_BLOCK:
     CALL DRAW_4_GLYPHS                 ; draw 4-digit high score
     RET                                ; RETURN
 
-033C DRAW_GLYPH_TILES:
+DRAW_GLYPH_TILES:
 ; Input:
 ;   A = GLYPH_PTR (0-D)
 ;   HL = GLYPH_POSITION
@@ -907,11 +907,11 @@ DRAW_SHIFTED_BLOCK:
     POP H
     RET
 
-035A CLEAR_HIGH_SCORE_DISPLAY:
+CLEAR_HIGH_SCORE_DISPLAY:
     LXI H,$20A3                        ; GLYPH_POSITION = $20A3
     CALL CLEAR_4_GLYPHS
 
-0360 CLEAR_4_GLYPHS:
+CLEAR_4_GLYPHS:
     MVI B,$04                          ; BLANK_LOOP_COUNTER = 4
 DRAW_BLANK_GLYPH:
     MVI A,$0A                          ; A = Blank
@@ -921,7 +921,7 @@ DRAW_BLANK_GLYPH:
                                        ; else
     RET                                ; RETURN
 
-036C FILL_RAM:
+FILL_RAM:
 ; Input:
 ;   HL = RAM_PTR
 ;   A = FILL_VALUE
@@ -935,7 +935,7 @@ DRAW_BLANK_GLYPH:
                                        ; else
     RET
 
-0373 DRAW_GLYPH_AND_ADVANCE:
+DRAW_GLYPH_AND_ADVANCE:
 ; Input:
 ;   A  = GLYPH
 ;   HL = GLYPH_POSITION
@@ -954,12 +954,12 @@ DRAW_BLANK_GLYPH:
     MOV H,A                            ; HL += $20
     RET
 
-0381 DRAW_4_GLYPHS:
+DRAW_4_GLYPHS:
 ; Input:
 ;   HL = GLYPH_POSITION
 ;   DE = DATA_PTR
     CALL DRAW_2_GLYPHS                 ; returns to DRAW_2_GLYPHS for glyphs 3 & 4
-0384 DRAW_2_GLYPHS:
+DRAW_2_GLYPHS:
     LDAX D
     RRC
     RRC
@@ -971,7 +971,7 @@ DRAW_BLANK_GLYPH:
     INX D
     RET
 
-0392 CHECK_BALL_PADDLE_COLLISION:
+CHECK_BALL_PADDLE_COLLISION:
 ; Output:
 ;   S = 0: Ball has not missed paddle
 ;   S = 1: Ball missed paddle
@@ -988,7 +988,7 @@ DRAW_BLANK_GLYPH:
     JNC CHECK_PADDLE_EDGES
                                        ; else
     ADI $04                            ; A = PADDLE_LEFT_EDGE
-03AB CHECK_PADDLE_EDGES:
+CHECK_PADDLE_EDGES:
     MOV D,A                            ; D = (PADDLE_LEFT_EDGE - 4) || PADDLE_LEFT_EDGE
     MOV A,C
     SUB D                              ; if BALL_Y_WORK < (PADDLE_LEFT_EDGE - 4),
@@ -1012,7 +1012,7 @@ DRAW_BLANK_GLYPH:
                                        ; else
     MVI C,$01                          ; SOUND_BIT_MASK = 1 (ball bounce)
     CALL START_BALL_HIT_SOUND
-03CE SELECT_PADDLE_COLLISION_STAGE:
+SELECT_PADDLE_COLLISION_STAGE:
     MVI B,$03                          ; B = 3
     LDA $1137
     CPI $FF                            ; if HIT_HIGH_VALUE_BLOCK == TRUE,
@@ -1033,10 +1033,10 @@ DRAW_BLANK_GLYPH:
     JC FIND_PADDLE_COLLISION_RECORD
                                        ; else
     INR B                              ; B = 2
-03F2 FIND_PADDLE_COLLISION_RECORD:
+FIND_PADDLE_COLLISION_RECORD:
     MOV A,B
     LHLD $116D                         ; HL = ACTIVE_PADDLE_COLLISION_TABLE_PTR
-03F6 GET_NEXT_PADDLE_COLLISION_RECORD:
+GET_NEXT_PADDLE_COLLISION_RECORD:
     CMP M                              ; if B == PADDLE_COLLISION_TABLE_IDX (PTR),
     JZ UPDATE_BALL_SPEED
                                        ; else
@@ -1047,7 +1047,7 @@ DRAW_BLANK_GLYPH:
     INX H                              ; PADDLE_COLLISION_TABLE (++)
     JMP GET_NEXT_PADDLE_COLLISION_RECORD
 
-0402 UPDATE_BALL_SPEED:
+UPDATE_BALL_SPEED:
     INX H                              ; PADDLE_COLLISION_TABLE_PTR++
     MOV A,M                            ; A = TABLE_BALL_SPEED (PTR)
     XCHG                               ; save PADDLE_COLLISION_TABLE_PTR
@@ -1058,7 +1058,7 @@ DRAW_BLANK_GLYPH:
     JM APPLY_TABLE_PADDLE_WIDTH
                                        ; else
     STA $1133                          ; BALL_SPEED = TABLE_BALL_SPEED
-0410 APPLY_TABLE_PADDLE_WIDTH:
+APPLY_TABLE_PADDLE_WIDTH:
     INX H                              ; PADDLE_COLLISION_TABLE_PTR++
     LDA $10FE
     CPI $00                            ; if GAME_PADDLE_MODE == FALSE,
@@ -1074,7 +1074,7 @@ DRAW_BLANK_GLYPH:
     JP SELECT_PADDLE_QUADRANT
                                        ; else
     MOV C,A                            ; C = TABLE_PADDLE_WIDTH (PTR)
-0425 SELECT_PADDLE_QUADRANT:
+SELECT_PADDLE_QUADRANT:
     LDA $1141
     RRC
     RRC
@@ -1105,14 +1105,14 @@ DRAW_BLANK_GLYPH:
     JNC UPDATE_PADDLE_WIDTH
                                        ; else
     DCX H                              ; TABLE_PTR--
-044D UPDATE_PADDLE_WIDTH:
+UPDATE_PADDLE_WIDTH:
     LDA $10FE
     CPI $00                            ; if GAME_PADDLE_MODE == FALSE,
     JZ UPDATE_BALL_Y_DIRECTION_PADDLE
                                        ; else
     MOV A,C
     STA $1141                          ; PADDLE_WIDTH = TABLE_PADDLE_WIDTH (PTR)
-0459 UPDATE_BALL_Y_DIRECTION_PADDLE:
+UPDATE_BALL_Y_DIRECTION_PADDLE:
     LDA $1130
     CMP E                              ; if BALL_Y_DIR == E,
     JZ LOOKUP_BALL_TRAJECTORY
@@ -1125,14 +1125,14 @@ DRAW_BLANK_GLYPH:
     JZ UPDATE_BALL_Y_LEAD_EDGE_PADDLE
                                        ; else
     MVI C,$FD
-046D UPDATE_BALL_Y_LEAD_EDGE_PADDLE:
+UPDATE_BALL_Y_LEAD_EDGE_PADDLE:
     LDA $112C
     ADD C
     STA $112C                          ; BALL_Y_LEAD_EDGE = BALL_Y_LEAD_EDGE ± 3
-0474 LOOKUP_BALL_TRAJECTORY:
+LOOKUP_BALL_TRAJECTORY:
     MOV A,M                            ; A = TABLE_QUADRANT_IDX (PTR)
     LXI H,BALL_TRAJECTORY_POINTER_TABLE
-0478 GET_NEXT_BALL_TRAJECTORY_RECORD:
+GET_NEXT_BALL_TRAJECTORY_RECORD:
     CMP M                              ; if A == TABLE_IDX (PTR),
     JZ SET_BALL_TRAJECTORY_POINTERS
                                        ; else
@@ -1141,7 +1141,7 @@ DRAW_BLANK_GLYPH:
     INX H                              ; BALL_TRAJECTORY_POINTER_TABLE (++)
     JMP GET_NEXT_BALL_TRAJECTORY_RECORD
 
-0482 SET_BALL_TRAJECTORY_POINTERS:
+SET_BALL_TRAJECTORY_POINTERS:
     INX H
     MOV D,M
     INX H
@@ -1149,22 +1149,22 @@ DRAW_BLANK_GLYPH:
     XCHG
     SHLD $1139                         ; BALL_TRAJECTORY_START_PTR = TABLE_DATA_PTR
     SHLD $113B                         ; BALL_TRAJECTORY_CURRENT_PTR = TABLE_DATA_PTR
-048D COMPLETE_PADDLE_BOUNCE:
+COMPLETE_PADDLE_BOUNCE:
     CALL REVERSE_BALL_X_DIRECTION
     XRA A
     STA $1136                          ; BLOCK_COLLISION_DISABLED = FALSE
 
-0494 RESULT_NO_MISS:
+RESULT_NO_MISS:
     XRA A
     CPI $00                            ; flag S = 0
     RET
 
-0498 RESULT_MISS:
+RESULT_MISS:
     MVI A,$FF
     CPI $00                            ; flag S = 1
     RET
 
-049D CHECK_BALL_WALL_COLLISION:
+CHECK_BALL_WALL_COLLISION:
     LDA $1151
     MVI B,$00                          ; wall hit = FALSE
     CPI $0C                            ; if BALL_Y_WORK == 12 (left wall),
@@ -1173,7 +1173,7 @@ DRAW_BLANK_GLYPH:
     CPI $B4                            ; if BALL_Y_WORK != 180 (right wall),
     JNZ CHECK_BALL_TOP_COLLISION
                                        ; else
-04AC UPDATE_BALL_Y_DIRECTION_WALL:
+UPDATE_BALL_Y_DIRECTION_WALL:
     LDA $1130
     XRI $80
     STA $1130                          ; toggle BALL_Y_DIR
@@ -1184,19 +1184,19 @@ DRAW_BLANK_GLYPH:
     JP UPDATE_BALL_Y_LEAD_EDGE_WALL
                                        ; else
     MVI D,$FD                          ; Y offset = -3
-04BE UPDATE_BALL_Y_LEAD_EDGE_WALL:
+UPDATE_BALL_Y_LEAD_EDGE_WALL:
     ADD D
     STA $112C                          ; BALL_Y_LEAD_EDGE = BALL_Y_LEAD_EDGE ± 3
     MVI B,$FF                          ; wall hit = true
 
-04C4 CHECK_BALL_TOP_COLLISION:
+CHECK_BALL_TOP_COLLISION:
     LDA $1152
     CPI $F7                            ; if BALL_X_WORK != 247 (top wall),
     JNZ PROCESS_BALL_WALL_COLLISION
                                        ; else
     CALL REVERSE_BALL_X_DIRECTION
     MVI B,$FF                          ; wall hit = true
-04D1 PROCESS_BALL_WALL_COLLISION:
+PROCESS_BALL_WALL_COLLISION:
     INR B                              ; if wall hit == FALSE,
     JNZ EXIT_BALL_WALL_COLLISION
                                        ; else
@@ -1224,20 +1224,20 @@ DRAW_BLANK_GLYPH:
                                        ; else
     MVI A,$09
     STA $1141                          ; PADDLE_WIDTH = 9
-0504 SET_BALL_SPEED_TOP_COLLISION:
+SET_BALL_SPEED_TOP_COLLISION:
     LDA $1133
     SUI $04                            ; if BALL_SPEED >= 4,
     JNC PLAY_BALL_BOUNCE_SOUND
                                        ; else
     MVI A,$04
     STA $1133                          ; BALL_SPEED = 4
-0511 PLAY_BALL_BOUNCE_SOUND:
+PLAY_BALL_BOUNCE_SOUND:
     MVI C,$01                          ; SOUND_BIT_MASK = 1 (ball bounce)
     CALL START_BALL_HIT_SOUND
-0516 EXIT_BALL_WALL_COLLISION:
+EXIT_BALL_WALL_COLLISION:
     RET                                ; RETURN
 
-0517 START_BALL_HIT_SOUND:
+START_BALL_HIT_SOUND:
 ; Input:
 ;   C = SOUND_BIT_MASK
     LDA $112A
@@ -1252,7 +1252,7 @@ DRAW_BLANK_GLYPH:
     STA $1124                          ; SOUND_DURATION_TIMER = 2
     RET                                ; RETURN
 
-052C REVERSE_BALL_X_DIRECTION:
+REVERSE_BALL_X_DIRECTION:
     LDA $1131
     XRI $80
     STA $1131                          ; toggle BALL_X_DIR
@@ -1268,16 +1268,16 @@ UPDATE_BALL_LEAD_EDGE:
     STA $112D                          ; BALL_X_LEAD_EDGE = BALL_X_LEAD_EDGE ± 3
     RET
 
-0543 CHECK_FORMATION_CLEARED:
+CHECK_FORMATION_CLEARED:
     LDA $113E                          ; A = BALL_COLUMN
     LXI H,$116F                        ; HL = ACTIVE_BLOCKS_BASE_COLUMN
     SUB M
     INR A                              ; if BALL_COLUMN != BASE_COLUMN - 1,
-    JNZ $05A7
+    JNZ RETURN_FORMATION_CHECK
                                        ; else
     LDA $1171
     CPI $00                            ; if ACTIVE_NORMAL_BLOCK_COUNT != 0,
-    JNZ $05A7
+    JNZ RETURN_FORMATION_CHECK
                                        ; else
     LDA $1170
     CPI $16                            ; if ACTIVE_FORMATIONS_CLEARED == 22,
@@ -1287,7 +1287,7 @@ UPDATE_BALL_LEAD_EDGE:
     STA $1170                          ; ACTIVE_FORMATIONS_CLEARED++
 
     LXI H,PADDLE_COLLISION_SELECTOR_TABLE
-0565 GET_NEXT_PADDLE_COLLISION_TABLE:
+GET_NEXT_PADDLE_COLLISION_TABLE:
     MOV B,M
     INR B                              ; if PADDLE_COLLISION_SELECTOR_IDX == #FF,
     JZ INIT_NEXT_FORMATION
@@ -1300,14 +1300,14 @@ UPDATE_BALL_LEAD_EDGE:
     INX H                              ; PADDLE_COLLISION_SELECTOR_TABLE (++)
     JMP GET_NEXT_PADDLE_COLLISION_TABLE
 
-0574 SET_NEW_PADDLE_COLLISION_TABLE:
+SET_NEW_PADDLE_COLLISION_TABLE:
     INX H
     MOV D,M
     INX H
     MOV E,M
     XCHG
     SHLD $116D                         ; ACTIVE_PADDLE_COLLISION_TABLE_PTR = PADDLE_COLLISION_SELECTOR_PTR
-057C INIT_NEXT_FORMATION:
+INIT_NEXT_FORMATION:
     MVI A,$12
     STA $116F                          ; ACTIVE_BLOCKS_BASE_COLUMN = 18
 
@@ -1323,7 +1323,7 @@ UPDATE_BALL_LEAD_EDGE:
                                        ; else
     MVI B,$6C                          ; B = 108
     MVI C,$02                          ; C = 2
-0595 RESET_FORMATION:
+RESET_FORMATION:
     MOV A,B
     STA $1171                          ; ACTIVE_NORMAL_BLOCK_COUNT = B
 
@@ -1333,17 +1333,17 @@ UPDATE_BALL_LEAD_EDGE:
 
     MVI A,$04
     STA $1133                          ; BALL_SPEED = 4
-05A7 RETURN_FORMATION_CHECK:
+RETURN_FORMATION_CHECK:
     RET                                ; RETURN
 
-05A8 INIT_ACTIVE_BLOCKS:
+INIT_ACTIVE_BLOCKS:
     LHLD $116B
     XCHG                               ; DE = ACTIVE_HANDICAP_ROWS_PTR
     LHLD $1169                         ; HL = ACTIVE_BLOCKS_PTR
     CALL INIT_BLOCKS
     RET
 
-05B3 UPDATE_BALL_POSITION:
+UPDATE_BALL_POSITION:
     LHLD $113B                         ; HL = BALL_TRAJECTORY_CURRENT_PTR
     MOV A,M
     INR A                              ; if TRAJECTORY_DATA != #FF,
@@ -1352,13 +1352,13 @@ UPDATE_BALL_LEAD_EDGE:
     LHLD $1139                         ; HL = BALL_TRAJECTORY_START_PTR
     JMP PROCESS_TRAJECTORY_STEP
 
-05C1 CHECK_TRAJECTORY_ADVANCE:
+CHECK_TRAJECTORY_ADVANCE:
     DCR A                              ; restore TRAJECTORY_DATA
                                        ; if TRAJECTORY_DATA != #80,
     JP PROCESS_TRAJECTORY_STEP
                                        ; else
     INX H                              ; HL = BALL_TRAJECTORY_CURRENT_PTR++
-05C6 PROCESS_TRAJECTORY_STEP:
+PROCESS_TRAJECTORY_STEP:
     MOV A,M
     MOV C,A                            ; C = TRAJECTORY_DATA
     ANI $F0                            ; if TRAJECTORY_DATA high nibble == 0,
@@ -1379,7 +1379,7 @@ UPDATE_BALL_LEAD_EDGE:
     ANI $F0
     ORA D
     STA $8003                          ; Hardware ball Y = (ROW_INDEX << 4) + pixel in row
-05E4 UPDATE_BALL_X:
+UPDATE_BALL_X:
     MOV A,C                            ; A = TRAJECTORY_DATA
     ANI $0F                            ; if TRAJECTORY_DATA low nibble == 0,
     JZ ADVANCE_TRAJECTORY_POINTER
@@ -1389,7 +1389,7 @@ UPDATE_BALL_LEAD_EDGE:
     CALL ADVANCE_BALL_COORDINATE
     POP H                              ; restore BALL_TRAJECTORY_PTR
     STA $8002                          ; Hardware ball X = BALL_X_RENDER
-05F5 ADVANCE_TRAJECTORY_POINTER:
+ADVANCE_TRAJECTORY_POINTER:
     INX H
     SHLD $113B                         ; BALL_TRAJECTORY_CURRENT_PTR = BALL_TRAJECTORY_PTR++
     MVI B,$00                          ; B = FALSE
@@ -1402,12 +1402,12 @@ UPDATE_BALL_LEAD_EDGE:
     JM STORE_ADDITIONAL_BALL_STEP
                                        ; else
     DCR B                              ; B = TRUE
-0605 STORE_ADDITIONAL_BALL_STEP:
+STORE_ADDITIONAL_BALL_STEP:
     MOV A,B
     STA $1156                          ; ADDITIONAL_BALL_STEP = B
     RET                                ; RETURN
 
-060A ADVANCE_BALL_COORDINATE:
+ADVANCE_BALL_COORDINATE:
 ; Input:
 ;   HL = BALL_X_DIR or BALL_Y_DIR
 ; Output:
@@ -1418,7 +1418,7 @@ UPDATE_BALL_LEAD_EDGE:
     JP APPLY_BALL_COORDINATE_OFFSET
                                        ; else
     MVI B,$FF                          ; BALL offset = -1
-0614 APPLY_BALL_COORDINATE_OFFSET:
+APPLY_BALL_COORDINATE_OFFSET:
     DCX H
     DCX H
     MOV A,M
@@ -1435,7 +1435,7 @@ UPDATE_BALL_LEAD_EDGE:
     MOV A,D                            ; A = BALL_RENDER
     RET
 
-0621 HANDLE_COIN:
+HANDLE_COIN:
 ; When a coin is detected, check COIN_PROCESSING to see if it's already being
 ; processed. If not, increment the CREDIT_COUNT (max 15). If GAME_IN_PROGRESS
 ; is clear, enable and light the appropriate 1-PLAYER/2-PLAYER buttons based on
@@ -1492,7 +1492,7 @@ CLEAR_COIN_PROCESSING:
     STA $111B                          ; COIN_PROCESSING = FALSE
     RET                                ; RETURN
 
-0677 HANDLE_PLAYER_BUTTONS:
+HANDLE_PLAYER_BUTTONS:
 ; Check 1-Player and 2-Player Buttons to see if they are pressed. If a button
 ; is PRESSED and the corresponding flag (1/2_PLAYER_AVAILABLE) is TRUE,
 ; initialize a new game -- scores are cleared, lamps are turned off, buttons
@@ -1552,7 +1552,7 @@ INIT_NEW_GAME:
     STA $1113                          ; SCORE_BLINK_TIMER = 60 (1 sec)
     RET                                ; RETURN
 
-06DB INIT_PLAYER_BLOCKS:
+INIT_PLAYER_BLOCKS:
 ; Input:
 ;   C = HANDICAP_PAIR_COUNT
 ;
@@ -1571,7 +1571,7 @@ INIT_NEW_GAME:
     CALL INIT_BLOCKS
     RET
 
-06F2 HANDLE_SERVE_BUTTON:
+HANDLE_SERVE_BUTTON:
     LDA $8006                          ; read inputs
     ANI $01                            ; if Serve Button == RELEASED,
     JNZ CHECK_AUTO_SERVE
@@ -1584,7 +1584,7 @@ INIT_NEW_GAME:
     CPI $00                            ; if SERVE_AVAILABLE == FALSE,
     RZ                                 ; RETURN
                                        ; else
-0708 INIT_SERVE:
+INIT_SERVE:
     XRA A
     STA $1118                          ; GAME_SELECT_ENABLED = FALSE
     STA $1117                          ; SERVE_AVAILABLE = FALSE
@@ -1600,12 +1600,12 @@ INIT_NEW_GAME:
     STA $1112                          ; SERVE_DELAY_TIMER = 120 (2 secs)
     RET                                ; RETURN
 
-0726 CHECK_AUTO_SERVE:
+CHECK_AUTO_SERVE:
     LDA $1111
     CPI $00                            ; if SERVE_PENDING == FALSE,
     JZ HANDLE_AUTO_SERVE
                                        ; else
-072E CHECK_SERVE_DELAY_TIMER:
+CHECK_SERVE_DELAY_TIMER:
     LDA $1112
     CPI $00                            ; if SERVE_DELAY_TIMER != 0,
     RNZ                                ; RETURN
@@ -1616,7 +1616,7 @@ INIT_NEW_GAME:
     JNZ DETERMINE_PLAYER_OFFSET
                                        ; else
     LXI H,$00D8                        ; HL = SERVE_DATA_TABLE (first entry)
-0740 DETERMINE_PLAYER_OFFSET:
+DETERMINE_PLAYER_OFFSET:
     LXI D,$112C                        ; DE = SERVE_RECORD
     MVI C,$00                          ; C = #00 (0 for Player 1)
     LDA $10FF
@@ -1628,7 +1628,7 @@ INIT_NEW_GAME:
     JZ COPY_SERVE_DATA
                                        ; else
     MVI C,$FD                          ; C = #FD (-3 for Player 2)
-0755 COPY_SERVE_DATA:
+COPY_SERVE_DATA:
 ; Copies a six byte record from the SERVE_DATA_TABLE to the SERVE_RECORD in
 ; RAM. If Player 2 is active, 3 is subtracted from bytes 3 and 4 before storing
 ; the values.
@@ -1671,7 +1671,7 @@ INIT_NEW_GAME:
                                        ; else
     MVI A,$18
     STA $1141                          ; PADDLE_WIDTH = 24
-077E COMPLETE_SERVE_INIT:
+COMPLETE_SERVE_INIT:
     MVI A,$02
     STA $1133                          ; BALL_SPEED = 2
 
@@ -1691,7 +1691,7 @@ INIT_NEW_GAME:
     STA $1132                          ; BALL_IN_PLAY = TRUE
     RET
     
-07A5 HANDLE_AUTO_SERVE:
+HANDLE_AUTO_SERVE:
     LDA $110E
     CPI $00                            ; if AUTO_SERVE_ENABLED == FALSE,
     RZ                                 ; RETURN
@@ -1704,7 +1704,7 @@ INIT_NEW_GAME:
                                        ; else
     JMP INIT_SERVE
 
-07B5 INIT_TEST_PADDLE:
+INIT_TEST_PADDLE:
     MVI A,$0C
     STA $1142                          ; PADDLE_LEFT_EDGE = 12
     MVI A,$A9
@@ -1713,7 +1713,7 @@ INIT_NEW_GAME:
     STA $1143                          ; PADDLE_RIGHT_EDGE = 180
     RET
 
-07C5 HANDLE_GAME_SELECT:
+HANDLE_GAME_SELECT:
     LDA $1118
     CPI $00                            ; if GAME_SELECT_ENABLED == FALSE,
     RZ                                 ; RETURN
@@ -1760,7 +1760,7 @@ COPY_ACTIVE_PLAYER_STATE_BYTE:
                                        ; else
     JMP INIT_GAME_B
 
-080D INIT_GAME_A:
+INIT_GAME_A:
     MVI C,$01                          ; HANDICAP_PAIR_COUNT = 1
     MVI D,$6E                          ; NORMAL_BLOCK_COUNT = 110
     LDA $8007                          ; read DIP switches
@@ -1801,7 +1801,7 @@ SET_HANDICAP_BLOCK_DESCENT_LIMIT:
     STA $1105                          ; HANDICAP_BLINK_TIMER = 60 (1 sec)
     JMP INIT_COMMON
 
-0855 INIT_GAME_B:
+INIT_GAME_B:
     MVI A,$FF
     STA $110B                          ; BLOCK_SHIFT_ENABLED = TRUE
     LXI D,$00D4                        ; DE = GAME_TYPE_B
@@ -1811,21 +1811,21 @@ SET_HANDICAP_BLOCK_DESCENT_LIMIT:
     STA $110C                          ; BLOCK_SHIFT_TIMER = 120 (2 secs)
     JMP INIT_GAME_B_AND_C
 
-0868 INIT_GAME_C:
+INIT_GAME_C:
     XRA A
     STA $110B                          ; BLOCK_SHIFT_ENABLED = FALSE
 
     LXI D,$00D6                        ; DE = GAME_TYPE_C
     CALL DRAW_GAME_TYPE_AND_HIGH_SCORE
 
-0872 INIT_GAME_B_AND_C:
+INIT_GAME_B_AND_C:
     XRA A
     STA $1104                          ; HANDICAP_BLINK_ENABLED = FALSE
 
     MVI C,$00                          ; HANDICAP_PAIR_COUNT = 0
     CALL INIT_PLAYER_BLOCKS
 
-087B INIT_COMMON:
+INIT_COMMON:
     LDA $8007                          ; read DIP switches
     MOV B,A                            ; B = DIP switches
     ANI $18                            ; A = NUM_BALLS_DIPS
@@ -1911,7 +1911,7 @@ FINISH_SETUP:
     CALL DRAW_BLOCKS
     RET                                ; RETURN
 
-08F2 PROCESS_BALL_COLLISIONS:
+PROCESS_BALL_COLLISIONS:
     LDA $1136
     CPI $00                            ; if BLOCK_COLLISION_DISABLED == TRUE,
     JNZ USE_BALL_INTERIOR
@@ -1923,14 +1923,14 @@ FINISH_SETUP:
     CALL COPY_BALL_COORDS_TO_WORK
     CALL CHECK_BALL_BLOCK_COLLISION
 
-0908 USE_BALL_INTERIOR:
+USE_BALL_INTERIOR:
     LDA $1130
     MVI C,$01                          ; Y offset = +1
     CPI $00                            ; if BALL_Y_DIR == LEFT,
     JNZ TRY_BALL_PADDLE_COLLISION
                                        ; else
     MVI C,$FF                          ; Y offset = -1
-0914 TRY_BALL_PADDLE_COLLISION:
+TRY_BALL_PADDLE_COLLISION:
     LDA $112C
     ADD C
     STA $1151                          ; BALL_Y_WORK = BALL_Y_LEAD_EDGE ± 1
@@ -1941,7 +1941,7 @@ FINISH_SETUP:
     CALL CHECK_BALL_PADDLE_COLLISION   ; if miss,
     JM USE_BALL_TRAILING_EDGE
                                        ; else
-0927 CHECK_WALLS_AND_RETURN:
+CHECK_WALLS_AND_RETURN:
     CALL COPY_BALL_COORDS_TO_WORK
     CALL CHECK_BALL_WALL_COLLISION
 
@@ -1949,7 +1949,7 @@ FINISH_SETUP:
     CPI $00                            ; flag S = 0
     RET                                ; RETURN
 
-0931 COPY_BALL_COORDS_TO_WORK:
+COPY_BALL_COORDS_TO_WORK:
     LDA $112C
     STA $1151                          ; BALL_Y_WORK = BALL_Y_LEAD_EDGE
 
@@ -1957,14 +1957,14 @@ FINISH_SETUP:
     STA $1152                          ; BALL_X_WORK = BALL_X_LEAD_EDGE
     RET
 
-093E USE_BALL_TRAILING_EDGE:
+USE_BALL_TRAILING_EDGE:
     LDA $1130
     MVI C,$03                          ; Y offset = +3
     CPI $00                            ; if BALL_Y_DIR == RIGHT,
     JNZ RETRY_BALL_PADDLE_COLLISION
                                        ; else
     MVI C,$FD                          ; Y offset = -3
-094A RETRY_BALL_PADDLE_COLLISION:
+RETRY_BALL_PADDLE_COLLISION:
     LDA $112C
     ADD C
     STA $1151                          ; BALL_Y_WORK = BALL_Y_LEAD_EDGE ± 3
@@ -1977,7 +1977,7 @@ FINISH_SETUP:
                                        ; else
     RET                                ; RETURN
 
-095E CHECK_BALL_BLOCK_COLLISION:
+CHECK_BALL_BLOCK_COLLISION:
     LDA $110D
     CPI $00                            ; if BLOCK_SHIFT_HALF == TRUE,
     JNZ ADJUST_FOR_SHIFTED_BLOCKS
@@ -1985,7 +1985,7 @@ FINISH_SETUP:
     LDA $1152
     MOV C,A
     LDA $1151
-096D CHECK_BLOCK_AT_BALL_COORDS:
+CHECK_BLOCK_AT_BALL_COORDS:
     CALL GET_BLOCK_AT_BALL_COORDS
 
     CPI $00                            ; if BLOCK_STATE == 0,
@@ -2012,14 +2012,14 @@ FINISH_SETUP:
     JNZ START_TRIPLE_BRICK_HIT_SOUND
                                        ; else
     CALL START_BALL_HIT_SOUND
-0996 CHECK_BALL_SPEED_INCREASE:
+CHECK_BALL_SPEED_INCREASE:
     LDA $1137
     CPI $00                            ; if HIT_HIGH_VALUE_BLOCK == TRUE,
-    JNZ FINISH_BLOCK_HIT
+    JNZ CLEAR_HIT_BLOCK
                                        ; else
     MOV A,B
     SUI $05                            ; if BLOCK_COLUMN < 5,
-    JM FINISH_BLOCK_HIT
+    JM CLEAR_HIT_BLOCK
                                        ; else
     MVI A,$05
     STA $1133                          ; BALL_SPEED = 5
@@ -2029,7 +2029,7 @@ FINISH_SETUP:
 
     MVI A,$FF
     STA $1137                          ; HIT_HIGH_VALUE_BLOCK = TRUE
-09B4 FINISH_BLOCK_HIT:
+CLEAR_HIT_BLOCK:
     LDA $113E
     MOV B,A                            ; VRAM_COLUMN = BALL_COLUMN
     LDA $113D                          ; ROW_INDEX = BALL_ROW
@@ -2038,17 +2038,17 @@ FINISH_SETUP:
     CALL REVERSE_BALL_Y_DIRECTION
     LDA $110D
     CPI $00                            ; if BLOCK_SHIFT_HALF == FALSE,
-    JZ $09CE
+    JZ FINISH_BLOCK_HIT
                                        ; else
     CALL DRAW_HALF_SHIFTED_BLOCKS
-09CE:
+FINISH_BLOCK_HIT:
     MVI A,$FF
     STA $1136                          ; BLOCK_COLLISION_DISABLED = TRUE
     LHLD $1139
     SHLD $113B                         ; BALL_TRAJECTORY_CURRENT_PTR = BALL_TRAJECTORY_START_PTR
     RET                                ; RETURN
 
-09DA CHECK_HANDICAP_BLOCK_COLLISION:
+CHECK_HANDICAP_BLOCK_COLLISION:
     LDA $1104
     CPI $00                            ; if HANDICAP_BLINK_ENABLED == FALSE,
     RZ                                 ; RETURN
@@ -2091,7 +2091,7 @@ FINISH_SETUP:
     MVI B,$06                          ; BLOCK_COLUMN = 6
     JMP CHECK_BALL_SPEED_INCREASE
 
-0A1B ADJUST_FOR_SHIFTED_BLOCKS:
+ADJUST_FOR_SHIFTED_BLOCKS:
     LDA $1152
     MOV C,A                            ; C = BALL_X
     LDA $1151                          ; A = BALL_Y - 6
@@ -2106,7 +2106,7 @@ WRAPPED_BLOCK:
 CHECK_SHIFTED_BLOCK:
     JMP CHECK_BLOCK_AT_BALL_COORDS
 
-0A31 ADD_POINTS_TO_SCORE:
+ADD_POINTS_TO_SCORE:
 ; Input:
 ;   C = POINTS_TO_ADD
     LXI H,$1146                        ; HL = PLAYER_1_SCORE_LO
@@ -2131,7 +2131,7 @@ ADD_POINTS:
     MOV M,A                            ; carry into SCORE_HI
     RET                                ; RETURN
 
-0A52 START_TRIPLE_BRICK_HIT_SOUND:
+START_TRIPLE_BRICK_HIT_SOUND:
     XRA A
     STA $1126                          ; BLOCK_HIT_SOUND_OFF_PHASE = FALSE
 
@@ -2150,7 +2150,7 @@ ADD_POINTS:
 
     JMP CHECK_BALL_SPEED_INCREASE
 
-0A74 UPDATE_AND_DRAW_GAME_PADDLE:
+UPDATE_AND_DRAW_GAME_PADDLE:
     MVI B,$00                          ; VRAM_COLUMN = 0
     CALL CLEAR_VRAM_COLUMN
 
@@ -2177,7 +2177,7 @@ ADD_POINTS:
                                        ; else
     STA $1142                          ; PADDLE_LEFT_EDGE = PADDLE_RIGHT_EDGE - PADDLE_WIDTH + 1
 
-0A9E CHECK_FOR_PADDLE_RENDER:
+CHECK_FOR_PADDLE_RENDER:
     LDA $1141
     CPI $09                            ; if PADDLE_WIDTH != 9,
     JNZ RENDER_PADDLE
@@ -2189,10 +2189,10 @@ ADD_POINTS:
     JP RENDER_PADDLE
                                        ; else
     LXI H,SMALL_PADDLE_TILE_TABLE
-0AB4 LOOKUP_AND_DRAW_PADDLE_TILE:
+LOOKUP_AND_DRAW_PADDLE_TILE:
     CALL LOOKUP_TABLE_BYTE
 
-0AB7 DRAW_PADDLE_TILE:
+DRAW_PADDLE_TILE:
 ; Input:
 ;   B = ROW_INDEX (1-15)
 ;   C = TILE_VALUE
@@ -2201,21 +2201,21 @@ ADD_POINTS:
     CALL WRITE_VALUE_TO_VRAM
     RET                                ; RETURN
 
-0ABE PADDLE_RIGHT_EXTREME:
+PADDLE_RIGHT_EXTREME:
     MVI C,$3C                          ; TILE_VALUE = 3C (paddle, right extreme)
     MVI B,$0F                          ; ROW_INDEX = 15
     MVI A,$B5
     STA $1142                          ; PADDLE_LEFT_EDGE = #B5 (181)
     JMP DRAW_PADDLE_TILE
 
-0ACA PADDLE_LEFT_EXTREME:
+PADDLE_LEFT_EXTREME:
     MVI C,$39                          ; TILE_VALUE = 39 (paddle, left extreme)
     MVI B,$01                          ; ROW_INDEX = 1
     MVI A,$0C
     STA $1143                          ; PADDLE_RIGHT_EDGE = #0C (12)
     JMP DRAW_PADDLE_TILE
 
-0AD6 RENDER_PADDLE:
+RENDER_PADDLE:
     XRA A
     STA $1151                          ; PADDLE_LEFT_TILE_ROW = 0
 
@@ -2228,7 +2228,7 @@ ADD_POINTS:
     CALL LOOKUP_AND_DRAW_PADDLE_TILE
     STA $1151                          ; set PADDLE_LEFT_TILE_ROW
 
-0AEE RENDER_RIGHT_SIDE:
+RENDER_RIGHT_SIDE:
     MVI B,$0F                          ; ROW_INDEX = 15
     MVI C,$3C                          ; TILE_VALUE = 3C (paddle, right extreme)
 
@@ -2240,7 +2240,7 @@ ADD_POINTS:
     LXI H,RIGHT_PADDLE_TILE_TABLE
     CALL LOOKUP_TABLE_BYTE
 
-0B03 DRAW_RIGHT_SIDE:
+DRAW_RIGHT_SIDE:
     CALL DRAW_PADDLE_TILE
     STA $1152                          ; set PADDLE_RIGHT_TILE_ROW
 
@@ -2252,7 +2252,7 @@ ADD_POINTS:
     MVI B,$00                          ; VRAM_COLUMN = 0
     MVI C,$24                          ; TILE_VALUE = 24 (paddle, 12px)
 
-0B15 DRAW_MIDDLE_TILE:
+DRAW_MIDDLE_TILE:
     INR A
     CMP M                              ; if ++PADDLE_LEFT_TILE_ROW == PADDLE_RIGHT_TILE_ROW,
     RZ                                 ; RETURN
@@ -2260,7 +2260,7 @@ ADD_POINTS:
     CALL WRITE_VALUE_TO_VRAM
     JMP DRAW_MIDDLE_TILE
 
-0B1E LOOKUP_TABLE_BYTE:
+LOOKUP_TABLE_BYTE:
 ; Input:
 ;   HL = TABLE_PTR
 ;   A = TABLE_INDEX
@@ -2275,7 +2275,7 @@ ADD_POINTS:
     MOV C,M                            ; TABLE_VALUE = TABLE(A)
     RET                                ; RETURN
 
-0B26 COPY_PLAYER_STATE_DE->HL:
+COPY_PLAYER_STATE_DE->HL:
     MVI B,$09                          ; COPY_LOOP_COUNTER = 9
 COPY_B_BYTES_DE->HL:
 ; Input:
@@ -2296,14 +2296,14 @@ COPY_B_BYTES_DE->HL:
                                        ; else
     RET                                ; RETURN
 
-0B31 SWITCH_PLAYER_DISPLAY:
+SWITCH_PLAYER_DISPLAY:
     STA $112A
     STA $8000                          ; update SOUND/FLIP_STATE
     CALL CLEAR_BLOCK_DISPLAY_AREA
     CALL DRAW_BLOCKS
     RET                                ; RETURN
 
-0B3E CLEAR_VRAM_COLUMN:
+CLEAR_VRAM_COLUMN:
 ; Input:
 ;   B = VRAM_COLUMN
     MVI A,$0F                          ; ROW_INDEX = 15
@@ -2316,8 +2316,8 @@ WRITE_NEXT_TILE:
                                        ; else
     RET                                ; RETURN
 
-0B4C STARTUP:
-    LXI SP,$1200                       ; INIT_STACK <= $11FF (? bytes reserved for stack)
+STARTUP:
+    LXI SP,$1200                       ; INIT_STACK <= $11FF (138 bytes reserved for stack)
 ; Init RAM from $10FC-$11FA = 0
     XRA A                              ; A = 0
     MVI B,$FF                          ; CLEAR_RAM_LOOP_COUNTER = 255
@@ -2357,7 +2357,7 @@ ZERO_OUT_RAM:
     CALL DRAW_GAME_TYPE_AND_HIGH_SCORE
     CALL DRAW_BLOCKS
 
-0B94:
+ATTRACT_SERVE:
     LXI D,$00D8                        ; DE = SERVE_DATA_TABLE
     LXI H,$112C                        ; HL = SERVE_RECORD
     MVI B,$06                          ; B = 6
@@ -2365,7 +2365,7 @@ ZERO_OUT_RAM:
 
     CALL INIT_TEST_PADDLE
     CALL COMPLETE_SERVE_INIT
-0BA5 WAIT_FOR_VBLANK:
+WAIT_FOR_VBLANK:
     CALL HANDLE_COIN
     CALL HANDLE_PLAYER_BUTTONS
     CALL HANDLE_GAME_SELECT
@@ -2391,14 +2391,14 @@ ZERO_OUT_RAM:
     XRA A
     STA $1123                          ; SOUND_TIMER_ACTIVE = FALSE
 
-0BD8 CHECK_REPLAY_OUTPUT_TIMER:
+CHECK_REPLAY_OUTPUT_TIMER:
     LDA $1120
     CMP B                              ; if REPLAY_OUTPUT_TIMER_ACTIVE == FALSE,
-    JZ $0BF5
+    JZ UPDATE_SERVE_AND_BLOCK_TIMERS
                                        ; else
     LXI H,$1121
     DCR M                              ; if --REPLAY_OUTPUT_TIMER != 0,
-    JNZ $0BF5
+    JNZ UPDATE_SERVE_AND_BLOCK_TIMERS
                                        ; else
 ; Turn off LAMPS bit 0
     LDA $112B                          ; load LAMPS_STATE
@@ -2409,7 +2409,7 @@ ZERO_OUT_RAM:
     XRA A
     STA $1120                          ; REPLAY_OUTPUT_TIMER_ACTIVE = FALSE
 
-0BF5:
+UPDATE_SERVE_AND_BLOCK_TIMERS:
     LHLD $110F
     DCX H
     SHLD $110F                         ; AUTO_SERVE_TIMER--
@@ -2418,15 +2418,15 @@ ZERO_OUT_RAM:
     DCR M                              ; SERVE_DELAY_TIMER--
     LDA $1102
     CMP B                              ; if BLOCK_MOTION_ENABLED == FALSE,
-    JZ $0C6E
+    JZ UPDATE_PADDLE_AND_SOUND
                                        ; else
     LDA $110B
     CMP B                              ; if BLOCK_SHIFT_ENABLED = FALSE,
-    JZ $0C32
+    JZ CHECK_HANDICAP_DESCENT
                                        ; else
     LXI H,$110C
     DCR M                              ; if --BLOCK_SHIFT_TIMER != 0,
-    JNZ $0C32
+    JNZ CHECK_HANDICAP_DESCENT
                                        ; else
     LDA $110D
     CMA                                ; toggle BLOCK_SHIFT_HALF
@@ -2443,10 +2443,10 @@ DRAW_BLOCK_SHIFT_HALF:
 RESET_BLOCK_SHIFT_TIMER:
     MVI A,$78
     STA $110C                          ; BLOCK_SHIFT_TIMER = 120 (2 secs)
-0C32:
+CHECK_HANDICAP_DESCENT:
     LDA $1107
     CPI $00                            ; if HANDICAP_BLOCK_DESCENDING == FALSE,
-    JZ $0C6E
+    JZ UPDATE_PADDLE_AND_SOUND
                                        ; else
     XRA A
     LHLD $1108
@@ -2455,7 +2455,7 @@ RESET_BLOCK_SHIFT_TIMER:
 
     ORA H
     ORA L                              ; if HANDICAP_BLOCK_DESCENT_TIMER != 0,
-    JNZ $0C6E
+    JNZ UPDATE_PADDLE_AND_SOUND
                                        ; else
     LDA $116F                          ; A = ACTIVE_BLOCKS_BASE_COLUMN
     LXI H,$110A                        ; HL = HANDICAP_BLOCK_DESCENT_LIMIT
@@ -2472,35 +2472,35 @@ RESET_BLOCK_SHIFT_TIMER:
     MOV B,A                            ; VRAM_COLUMN = ACTIVE_BLOCKS_BASE_COLUMN + 8 (vacated column)
     CALL CLEAR_VRAM_COLUMN
     CALL DRAW_BLOCKS
-    JMP $0C6E
+    JMP UPDATE_PADDLE_AND_SOUND
 
 STOP_DESCENDING:
     XRA A
     STA $1107                          ; HANDICAP_BLOCK_DESCENDING = FALSE
 
-0C6E:
+UPDATE_PADDLE_AND_SOUND:
     CALL HANDLE_TEST_PADDLE_DIP
     CALL UPDATE_BRICK_HIT_SOUND
     LDA $10FE
     CPI $00                            ; if GAME_PADDLE_MODE == FALSE,
-    JZ $0C87
+    JZ UPDATE_BALL
                                        ; else
     LDA $10FD
     CPI $00                            ; if GAME_ACTIVE == FALSE,
-    JZ $0C87
+    JZ UPDATE_BALL
                                        ; else
     CALL UPDATE_AND_DRAW_GAME_PADDLE
 
-0C87:
+UPDATE_BALL:
     LDA $1132
     CPI $00                            ; if BALL_IN_PLAY == FALSE,
-    JZ $0CBA
+    JZ CHECK_SCORE_BLINK
                                        ; else
     LDA $1133
-    STA $1155                          ; BALL_SPEED_WORK = BALL_SPEED
-0C95:
+    STA $1155                          ; BALL_STEPS_REMAINING = BALL_SPEED
+PERFORM_BALL_STEP:
     CALL PROCESS_BALL_COLLISIONS       ; if miss,
-    JNZ $0D36
+    JNZ PADDLE_MISS
                                        ; else
     CALL UPDATE_BALL_POSITION
     LDA $112D
@@ -2509,33 +2509,33 @@ STOP_DESCENDING:
     CALL GET_BLOCK_AT_BALL_COORDS
     CALL CHECK_FORMATION_CLEARED
     LDA $1156
-    CPI $00                            ; if ADDITIONAL_BALL_STEP == FALSE,
-    JNZ $0C95
+    CPI $00                            ; if ADDITIONAL_BALL_STEP == TRUE,
+    JNZ PERFORM_BALL_STEP
                                        ; else
     LXI H,$1155
-    DCR M                              ; if --BALL_SPEED_WORK != 0,
-    JNZ $0C95
+    DCR M                              ; if --BALL_STEPS_REMAINING != 0,
+    JNZ PERFORM_BALL_STEP
                                        ; else
-0CBA:
+CHECK_SCORE_BLINK:
     LDA $1103
     CPI $00                            ; if SCORE_BLINK_ENABLED == FALSE,
-    JZ $0D04
+    JZ CHECK_HANDICAP_BLINK
                                        ; else
     LXI H,$1113
     DCR M                              ; if --SCORE_BLINK_TIMER != 0,
-    JNZ $0D04
+    JNZ CHECK_HANDICAP_BLINK
                                        ; else
     LXI H,$207A                        ; GLYPH_POSITION = P1_SCORE
     LDA $10FF
     CPI $00                            ; if 2_PLAYER_GAME == FALSE,
-    JZ HIDE_ACTIVE_SCORE
+    JZ PERFORM_SCORE_BLINK
                                        ; else
     LDA $1100
     CPI $00                            ; if PLAYER_2_ACTIVE == FALSE,
-    JZ HIDE_ACTIVE_SCORE
+    JZ PERFORM_SCORE_BLINK
                                        ; else
     LXI H,$213A                        ; GLYPH_POSITION = P2_SCORE
-0CDF HIDE_ACTIVE_SCORE:
+PERFORM_SCORE_BLINK:
     LDA $1114
     CPI $00                            ; if SCORE_BLINK_OFF == FALSE,
     JNZ SHOW_ACTIVE_SCORE
@@ -2545,9 +2545,9 @@ STOP_DESCENDING:
     STA $1114                          ; SCORE_BLINK_OFF = TRUE
     MVI A,$14
     STA $1113                          ; SCORE_BLINK_TIMER = 20 (1/3 sec)
-    JMP $0D04
+    JMP CHECK_HANDICAP_BLINK
 
-0CF7 SHOW_ACTIVE_SCORE:
+SHOW_ACTIVE_SCORE:
     MOV A,B
     CALL DRAW_SCORES_AND_BALLS
     XRA A
@@ -2555,56 +2555,56 @@ STOP_DESCENDING:
     MVI A,$3C
     STA $1113                          ; SCORE_BLINK_TIMER = 60 (1 sec)
 
-0D04:
+CHECK_HANDICAP_BLINK:
     LDA $1104
     CPI $00                            ; if HANDICAP_BLINK_ENABLED == FALSE,
-    JZ $0D2B
+    JZ WAIT_FOR_VBLANK_END
                                        ; else
     LXI H,$1105
     DCR M                              ; if --HANDICAP_BLINK_TIMER != 0,
-    JNZ $0D2B
+    JNZ WAIT_FOR_VBLANK_END
                                        ; else
     MVI C,$01                          ; TILE_VALUE = #01 (block)
     LDA $1106
     CPI $00                            ; if HANDICAP_BLOCKS_VISIBLE == FALSE,
-    JZ $0D1F
+    JZ PERFORM_HANDICAP_BLINK
                                        ; else
     MVI C,$00                          ; TILE_VALUE = #00 (blank)
-0D1F:
+PERFORM_HANDICAP_BLINK:
     CMA
     STA $1106                          ; toggle HANDICAP_BLOCKS_VISIBLE
     CALL UPDATE_HANDICAP_BLOCK_DISPLAY
     MVI A,$3C
     STA $1105                          ; HANDICAP_BLINK_TIMER = 60 (1 sec)
 
-0D2B WAIT_FOR_VBLANK_END:
+WAIT_FOR_VBLANK_END:
     LDA $8004
     ANI $01                            ; if VBLANK == TRUE,
     JNZ WAIT_FOR_VBLANK_END
                                        ; else
     JMP WAIT_FOR_VBLANK
 
-0D36:
+PADDLE_MISS:
     XRA A
     STA $1132                          ; BALL_IN_PLAY = FALSE
     STA $10FC                          ; $10FC (unused) = FALSE
     STA $1102                          ; BLOCK_MOTION_ENABLED = FALSE
     LDA $10FE
     CPI $00                            ; if GAME_PADDLE_MODE == FALSE,
-    JZ $0D4D
+    JZ END_PLAYER_TURN
                                        ; else
     MVI A,$18
     STA $1141                          ; PADDLE_WIDTH = 24
-0D4D:
+END_PLAYER_TURN:
     LXI H,$FFFF
     SHLD $8002                         ; Ball X/Y = FF,FF (hidden)
     LDA $10FF
     CPI $00                            ; if 2_PLAYER_GAME == FALSE,
-    JZ $0DE2
+    JZ END_1_PLAYER_TURN
                                        ; else
     LDA $1100
     CPI $00                            ; if PLAYER_2_ACTIVE == TRUE,
-    JNZ HANDLE_PLAYER_2_BALL_LOSS
+    JNZ END_PLAYER_2_TURN
                                        ; else
     MVI A,$FF
     STA $1100                          ; PLAYER_2_ACTIVE = TRUE
@@ -2622,11 +2622,11 @@ STOP_DESCENDING:
     CALL SWITCH_PLAYER_DISPLAY
     LDA $1149
     CPI $00                            ; if PLAYER_1_BALLS != 0,
-    JNZ $0D97
+    JNZ INIT_NEXT_TURN
                                        ; else
     LXI H,$1146                        ; HL = PLAYER_1_SCORE_LO
-    CALL $0EF5
-0D97:
+    CALL CHECK_FOR_REPLAY
+INIT_NEXT_TURN:
     XRA A
     STA $1107                          ; HANDICAP_BLOCK_DESCENDING = FALSE
     MVI A,$FF
@@ -2634,9 +2634,9 @@ STOP_DESCENDING:
     STA $110E                          ; AUTO_SERVE_ENABLED = TRUE
     LXI H,$2A30
     SHLD $110F                         ; AUTO_SERVE_TIMER = 10800 (3 mins)
-    JMP $0CBA
+    JMP CHECK_SCORE_BLINK
 
-0DAC HANDLE_PLAYER_2_BALL_LOSS:
+END_PLAYER_2_TURN:
     XRA A
     STA $1100                          ; PLAYER_2_ACTIVE = FALSE
     LXI H,$114A
@@ -2653,23 +2653,23 @@ STOP_DESCENDING:
     CALL SWITCH_PLAYER_DISPLAY
     LDA $114A
     CPI $00                            ; if PLAYER_2_BALLS != 0,
-    JNZ $0D97
+    JNZ INIT_NEXT_TURN
                                        ; else
     LXI H,$1148                        ; HL = PLAYER_2_SCORE_LO
-    CALL $0EF5
-    JMP $0DF7
+    CALL CHECK_FOR_REPLAY
+    JMP GAME_OVER
 
-0DE2:
+END_1_PLAYER_TURN:
     LXI H,$1149
     DCR M                              ; PLAYER_1_BALLS--
     CALL DRAW_SCORES_AND_BALLS
     LDA $1149
     CPI $00                            ; if PLAYER_1_BALLS != 0,
-    JNZ $0D97
+    JNZ INIT_NEXT_TURN
                                        ; else
     LXI H,$1146                        ; HL = PLAYER_1_SCORE_LO
-    CALL $0EF5
-0DF7:
+    CALL CHECK_FOR_REPLAY
+GAME_OVER:
     XRA A
     STA $10FD                          ; GAME_ACTIVE = FALSE
     NOP                                ; Unused 3-byte instruction slot
@@ -2683,46 +2683,46 @@ STOP_DESCENDING:
     CALL INIT_TEST_PADDLE
     LDA $1119
     CPI $60                            ; if GAME_TYPE bit 4 == 1,
-    JNZ $0E26
+    JNZ CHECK_GAME_TYPE_B_OR_C
                                        ; else
 ; Game A
     LHLD $114B                         ; HL = GAME_A_HIGH_SCORE
     CALL UPDATE_GAME_HIGH_SCORE
     SHLD $114B                         ; update GAME_A_HIGH_SCORE
     LXI D,$00D2                        ; D = GAME_TYPE_A
-    JMP $0E43
+    JMP HANDLE_REPLAY
 
-0E26:
+CHECK_GAME_TYPE_B_OR_C:
     CPI $50                            ; if GAME_TYPE bit 5 == 1,
-    JNZ $0E37
+    JNZ IS_GAME_TYPE_C
                                        ; else
 ; Game B
     LHLD $114D                         ; HL = GAME_B_HIGH_SCORE
     CALL UPDATE_GAME_HIGH_SCORE
     SHLD $114D                         ; update GAME_B_HIGH_SCORE
-    JMP $0F7B
+    JMP GAME_TYPE_B_HELPER
 
 ; Game C
-0E37:
+IS_GAME_TYPE_C:
     LHLD $114F                         ; HL = GAME_C_HIGH_SCORE
     CALL UPDATE_GAME_HIGH_SCORE
     SHLD $114F                         ; update GAME_C_HIGH_SCORE
     LXI D,$00D6                        ; D = GAME_TYPE_C
-0E43:
+HANDLE_REPLAY:
     CALL UPDATE_GAME_OVER_DISPLAY
     LDA $1122
     CPI $00                            ; if REPLAY_EARNED == FALSE,
-    JZ $0E5E
+    JZ CONSUME_CREDITS
                                        ; else
     LDA $111C
     CPI $00                            ; if REPLAY_FUNCTION == FALSE,
-    JZ $0E5E
+    JZ CONSUME_CREDITS
                                        ; else
     LDA $111D
     CPI $00                            ; if REPLAY_IN_PROGRESS == FALSE,
-    JZ $0E8D
+    JZ REPLAY_TRIGGERED
                                        ; else
-0E5E:
+CONSUME_CREDITS:
     XRA A
     STA $111D                          ; REPLAY_IN_PROGRESS = FALSE
     STA $1122                          ; REPLAY_EARNED = FALSE
@@ -2732,51 +2732,51 @@ STOP_DESCENDING:
     MOV B,A                            ; UPDATED_CREDIT_COUNT (B) = CREDIT_COUNT - 1
     LDA $10FF
     CPI $00                            ; if 2_PLAYER_GAME == FALSE,
-    JZ $0E76
+    JZ HANDLE_SURPLUS_CREDITS
                                        ; else
     DCR B                              ; UPDATED_CREDIT_COUNT--
-0E76:
+HANDLE_SURPLUS_CREDITS:
     MOV A,B
     CPI $00                            ; no_credits = (UPDATED_CREDIT_COUNT == 0)
     STA $111A                          ; CREDIT_COUNT = UPDATED_CREDIT_COUNT
                                        ; if no_credits,
-    JZ $0E86
+    JZ RESUME_ATTRACT_MODE
                                        ; else
     DCR A                              ; if UPDATED_CREDIT_COUNT > 1,
-    JNZ $0EA0
+    JNZ MULTIPLE_CREDITS_LEFT
                                        ; else
-    JMP $0E9A
+    JMP ONE_CREDIT_LEFT
 
-0E86:
+RESUME_ATTRACT_MODE:
     XRA A
     STA $10FE                          ; GAME_PADDLE_MODE = FALSE
-    JMP $0B94
+    JMP ATTRACT_SERVE
 
-0E8D:
+REPLAY_TRIGGERED:
     MVI A,$FF
     STA $111D                          ; REPLAY_IN_PROGRESS = TRUE
     LDA $10FF
     CPI $00                            ; if 2_PLAYER_GAME == TRUE,
-    JNZ $0EA6
+    JNZ TWO_PLAYER_REPLAY
                                        ; else
-0E9A:
+ONE_CREDIT_LEFT:
     CALL HANDLE_1_CREDIT
-    JMP $0CBA
+    JMP CHECK_SCORE_BLINK
 
-0EA0:
+MULTIPLE_CREDITS_LEFT:
     CALL HANDLE_2_CREDITS
-    JMP $0CBA
+    JMP CHECK_SCORE_BLINK
 
-0EA6:
+TWO_PLAYER_REPLAY:
     MVI A,$FF
     STA $1116                          ; 2_PLAYER_AVAILABLE = TRUE
     LDA $112B                          ; A = LAMPS_STATE
     ORI $04                            ; set lamp bit 2
     STA $112B
     STA $8001                          ; update LAMPS_STATE
-    JMP $0CBA
+    JMP CHECK_SCORE_BLINK
 
-0EB9 CHECK_REPLAY_SCORE:
+PERFORM_REPLAY_CHECK:
 ; Input:
 ;   HL = PLAYER_SCORE_LO
     XCHG                               ; DE = PLAYER_SCORE_LO
@@ -2788,7 +2788,7 @@ STOP_DESCENDING:
     DCX D
     LDAX D                             ; A = PLAYER_SCORE_HI
     SBB M                              ; if PLAYER_SCORE < REPLAY_SCORE,
-    JC ESCAPE_CHECK_REPLAY
+    JC ESCAPE_REPLAY_CHECK
                                        ; else
     MVI A,$FF
     STA $1120                          ; REPLAY_OUTPUT_TIMER_ACTIVE = TRUE
@@ -2801,10 +2801,10 @@ STOP_DESCENDING:
 
     MVI A,$07
     STA $1121                          ; REPLAY_OUTPUT_TIMER = 7 (7/60 sec)
-0EDE ESCAPE_CHECK_REPLAY:
+ESCAPE_REPLAY_CHECK:
     RET                                ; RETURN
 
-0EDF UPDATE_HIGH_SCORE_IF_GREATER:
+UPDATE_HIGH_SCORE_IF_GREATER:
 ; Input:
 ;   HL = PLAYER_SCORE
 ;   DE = HIGH_SCORE
@@ -2819,7 +2819,7 @@ STOP_DESCENDING:
     XCHG                               ; DE = PLAYER_SCORE
     RET                                ; RETURN
 
-0EE6 UPDATE_GAME_HIGH_SCORE:
+UPDATE_GAME_HIGH_SCORE:
 ; Input:
 ;   HL = HIGH_SCORE
 ; Output:
@@ -2832,15 +2832,15 @@ STOP_DESCENDING:
     XCHG                               ; HL = HIGH_SCORE (updated)
     RET                                ; RETURN
 
-0EF5:
+CHECK_FOR_REPLAY:
     LDA $111D
     CPI $00                            ; if REPLAY_IN_PROGRESS == TRUE,
     RNZ                                ; RETURN
                                        ; else
-    CALL $0EB9
+    CALL PERFORM_REPLAY_CHECK
     RET                                ; RETURN
 
-0EFF UPDATE_BRICK_HIT_SOUND:
+UPDATE_BRICK_HIT_SOUND:
     LDA $1125
     CPI $00                            ; if BLOCK_HIT_SOUND_ACTIVE == FALSE,
     RZ                                 ; RETURN
@@ -2875,7 +2875,7 @@ UPDATE_BRICK_HIT_SOUND_GAP:
     STA $1125                          ; BLOCK_HIT_SOUND_ACTIVE = FALSE
     RET                                ; RETURN
 
-0F34 START_BRICK_HIT_SOUND:
+START_BRICK_HIT_SOUND:
     XRA A
     STA $1126                          ; BLOCK_HIT_SOUND_OFF_PHASE = FALSE
 
@@ -2889,7 +2889,7 @@ UPDATE_BRICK_HIT_SOUND_GAP:
     STA $8000                          ; update SOUND/FLIP STATE
     RET
 
-0F4C HANDLE_TEST_PADDLE_DIP:
+HANDLE_TEST_PADDLE_DIP:
     LDA $10FD
     CPI $00                            ; if GAME_ACTIVE == FALSE,
     RZ                                 ; RETURN
@@ -2906,7 +2906,7 @@ UPDATE_BRICK_HIT_SOUND_GAP:
     CALL DRAW_BOTTOM
     RET                                ; RETURN
 
-0F67 DISABLE_TEST_PADDLE:
+DISABLE_TEST_PADDLE:
     MVI B,$00                          ; VRAM_COLUMN = 0 (bottom)
     CALL CLEAR_VRAM_COLUMN
 
@@ -2920,22 +2920,22 @@ UPDATE_BRICK_HIT_SOUND_GAP:
     STA $1141                          ; PADDLE_WIDTH = 0
     RET                                ; RETURN
 
-0F7B:
+GAME_TYPE_B_HELPER:
     LXI D,$00D4                        ; D = GAME_TYPE_B
-    JMP $0E43
+    JMP HANDLE_REPLAY
 
-0F81 UPDATE_GAME_OVER_DISPLAY:
+UPDATE_GAME_OVER_DISPLAY:
     CALL DRAW_GAME_TYPE_AND_HIGH_SCORE
     XRA A
     STA $1119                          ; clear GAME_TYPE
     RET
 
-0F89 RESET_DISPLAY_AND_PLAYER_STATE_PTR:
+RESET_DISPLAY_AND_PLAYER_STATE_PTR:
     CALL INIT_DISPLAY
     LXI D,$00FD                        ; DE = INITIAL_PLAYER_STATE
     RET
 
-0F90 CLEAR_PLAYER_SCORES:
+CLEAR_PLAYER_SCORES:
 ; Input:
 ;   A must be 0.
 ;
@@ -2951,7 +2951,6 @@ UPDATE_BRICK_HIT_SOUND_GAP:
     MOV M,A                            ; PLAYER_2_SCORE = 0
     RET                                ; RETURN
 
-0F9E:
 ; 98 bytes of apparently unused ROM.
 ; Contains high-bit ASCII strings and apparent address records.
 ; Possibly residual development-tool data.
