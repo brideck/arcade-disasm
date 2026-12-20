@@ -1,0 +1,638 @@
+Block Fever
+
+TBF-I
+
+取扱説明書
+Operation Manual
+
+ご注意
+Caution
+
+1．CPU基板ユニットは絶対に直射日光にはあてないでください。LSI（メモリー）が不良になります。
+1. Do not under any circumstances expose the CPU board unit to direct sunlight. The LSI (memory) will become defective.
+
+2．本機に使用しておりますLSIやICはMOS型FETを基本素子とした半導体集積回路ですのでCPU基板ユニットの保管、持ち運び、移送の時は必ず導電袋かアルミ箔に包んでください。
+2. The LSI and ICs used in this unit are semiconductor integrated circuits based on MOS-type FETs. When storing, handling, or transporting the CPU board unit, be sure to wrap it in a conductive bag or aluminum foil.
+
+3．強力な突発雑音（ノイズ）や電源異常等でテレビ画面上の表示が乱れた場合は、一度電源コードのプラグを抜き差ししてください。
+3. If the display on the television screen becomes distorted due to a strong sudden noise (interference), a power-supply abnormality, or similar cause, unplug the power cord once and plug it back in.
+
+4．ご使用前にこの「取扱説明書」をよくお読み下さい。なお、この「取扱説明書」は大切に保管してください。
+4. Before use, please read this Operation Manual carefully. Also, please keep this Operation Manual in a safe place.
+
+販売店
+Dealer
+
+サービスはお買い上げの販売店へお問い合わせ願います。
+For service, please contact the dealer from whom you purchased the unit.
+
+--
+
+目次                                                       ページ数
+Table of Contents                                           Page
+
+1. 仕様                                                       1
+1. Specifications
+
+2． 機器の設置上の注意
+2. Precautions for Equipment Installation
+
+  2-1 設置上の注意                                            2
+  2-1 Installation Precautions
+
+  2-2 テーブルの高さの調整方法                                2
+  2-2 Adjusting the Table Height
+
+  2-3 アース接続                                              2
+  2-3 Ground Connection
+
+  2-4 保守点検                                                3
+  2-4 Maintenance and Inspection
+
+3. 調整箇所と調整方法
+3. Adjustment Points and Procedures
+
+  3－1　CPU基板                                               4
+  3-1 CPU Board
+
+  3-2 ディスプレイテレビ                                      5
+  3-2 Display TV
+
+4. 機器の配線及び接続                                         6
+4. Equipment Wiring and Connections
+
+5. 各部の名称                                                 7
+5. Names of Parts
+
+6. 部品一覧表                                                 9
+6. Parts List
+
+7. 部品価格表                                                 10
+7. Parts Price List
+
+
+1． 仕様（定格）
+1. Specifications (Rated Values)
+
+  1．使用電源               AC100V±10％　   50/60Hz共用（切替不要）
+  1. Power Supply           AC 100V ±10%    both 50/60 Hz (no switching required)
+
+  2．電源コード　           約2.8m
+  2. Power Cord             Approximately 2.8 m
+
+  3．消費電力               53W　           50/60Hz
+  3. Power Consumption      53W             50/60 Hz
+
+  4．外形寸法　             （幅）800×（奥行）500×（高さ）580mm
+  4. External Dimensions    Width 800 x Depth 500 x Height 580 mm
+               　　                       　　　　　　　（610、640可変可能）
+                                                        (adjustable to 610 or 640)
+
+  5．重量　                 43Kg
+  5. Weight                 43 kg
+
+  6．使用コイン　           100円硬貨　      1～15枚記憶式
+  6. Coin Used              100-yen coin   stores 1-15 credits
+
+  7．ゲーム料金　           1ゲーム　         100円
+  7. Game Fee               1 game         100 yen
+
+  8．ゲーム人員　           1人～2人
+  8. Number of Players      1-2
+
+  9．ボール数　             3，4，5，6ボール切替可能
+  9. Number of Balls        3, 4, 5, or 6 balls (switchable)
+
+ 10．金庫容量　             約600枚以上
+ 10. Cashbox Capacity       Approximately 600 coins or more
+
+ 11．ゲーム種類　           ブロックゲームA，B，C
+ 11. Game Types             Block Game A, B, C
+
+ 12．外装　                 テーブル；化粧板仕上，強化ガラス付き（厚さ5mm）
+ 12. Exterior Finish        Table: Laminate Finish with Tempered Glass (5 mm thick)
+
+ 13．付属品　               取扱説明書；1冊、コインロック；2個
+ 13. Included Accessories   Operation Manual; 1 copy, Coin locks; 2 units
+                            ヒューズ；2個（2A，3A）、ランプ；1個（12V用）
+                            Fuses; 2 units (2 A, 3 A), lamp; 1 unit (for 12 V)
+
+ ※仕様の一部を改良のため予告なく変更する場合がありますのでご了承ください。
+ ※ Please note that some specifications may be changed without prior notice for the purpose of improvements.
+
+--
+
+2． 機器の設置上の注意
+2. Precautions for Equipment Installation
+
+  2-1 設置上の注意
+  2-1 Installation Precautions
+
+    イ．電源はAC100±10V内で使用してください。
+    a. Use only with an AC power supply of 100±10 V.
+
+      （電圧変動や雑音（ノイズ）の発生源の電動機やクーラーのコンセントとは同一にはせず、できるだけはなれたコンセントを使用してください。）
+      (Do not share the same outlet with electric motors or air conditioners that are sources of voltage fluctuations or noise (interference); instead, use an outlet located as far away as possible.)
+
+    ロ．このブロックフィーバーはテレビのブラウン管やテーブルにガラスを使用していますので取り扱いには衝撃等に特に注意ください。
+    b. This Block Fever unit uses glass in the TV CRT and in the table, exercise particular caution against impacts and the like when handling it.
+
+    ハ．CPU基板の差し替え時やコネクターの抜き差し時は必ず電源を切って、ていねいに取り扱ってください。
+    c. When replacing the CPU board or connecting/disconnecting connectors, always turn off the power first and handle them with care.
+
+    ニ．基板内のIC，LSI，その他の部品に手をふれないでください。又、テスター等でLSI，ICなどには一切ふれないでください。（テスター内部電圧で破壊される場合があります。）
+    d. Do not touch the ICs, LSI devices, or other components on the board. Also, never touch the LSI or ICs with a tester or similar instruments. (They may be damaged by the tester’s internal voltage.)
+
+    ホ．各ヒューズは指定された定格のものを使用願います。
+    e. Use only fuses of the specified ratings.
+
+    ヘ．直射日光の当る場所および、熱気の多い場所は避けてください。
+    f. Avoid locations exposed to direct sunlight or places subject to excessive heat.
+
+    ト．湿気やホコリの多い場所は避けてください。
+    g. Avoid locations with high humidity or excessive dust.
+
+    チ．テレビの基板およびテレビの内部には高圧部分がありますので、サービスマン以外は絶対にさわらないようにしてください。
+    h. The TV's board and interior have high-voltage parts, so do not touch them under any circumstances unless you are a service technician.
+
+  2-2 テーブルの高さの調整方法
+  2-2 Adjusting the Table Height
+
+  2-3 アース接続
+  2-3 Ground Connection
+
+    イ．湿気の多い場所に据え付ける場合は、万一の感電防止のためアースをしてください。
+    a. If the unit is installed in a location with high humidity, ground it to prevent electric shock in case of an accident.
+
+※ 注意
+※ Caution
+
+  ・アースはアース棒等を使用し、確実に接地してください。
+  ・Use a grounding rod or similar means, and make sure the unit is securely grounded.
+
+  ・水道管は途中にビニール管を使用していてアースされないことがあります。
+  ・Water pipes may contain sections of vinyl pipe and may therefore fail to provide a ground.
+
+  ・ガス管への接続は危険ですから絶対に避けてください。
+  ・Connecting to gas pipes is dangerous, so absolutely do not do it.
+
+  2-4 保守点検
+  2-4 Maintenance and Inspection
+
+    イ．ブラウン管の表面の清掃
+    a. Cleaning the Surface of the CRT
+
+      CPU基板を取りはずし、ひも状にしたタオル等のやわらかい布でブラウン管とアクリル板の間に通し、タオルを往復させながら移動させ、丁寧に拭いてください。
+      Remove the CPU board, then pass a soft cloth, such as a towel twisted into a rope-like shape, between the CRT and the acrylic panel; move the towel back and forth while working it across the surface, wiping carefully.
+
+      ※ 注意
+      ※ Caution
+
+        CPU基板を取りはずす時は必ず電源を切ってから丁寧に扱ってください。
+        When removing the CPU board, always turn off the power first and handle it with care.
+
+    ロ．アクリル板およびガラスの裏面
+    b. Back Sides of the Acrylic Panel and Glass
+
+      ・アクリル板の裏面がイの方法でどうしてもきれいにならない時はスイッチカバーを取りはずし、本体キャビネットとテーブルの木ネジを取りはずし、スイッチパネルへのコネクターをはずせばテーブルが分離します。
+      ・If the back of the acrylic panel still cannot be cleaned using method (a), remove the switch cover, remove the wood screws securing the main cabinet to the table, and disconnect the connector to the switch panel. The table can then be separated from the cabinet.
+
+      （7～8ページ参照）
+      (See pages 7–8.)
+
+      ・ガラスの裏面およびアクリル板の表面が汚れた場合は、ガラス止め金具をはずせばガラスが分離いたします。
+      ・If the back of the glass or the surface of the acrylic panel becomes dirty, the glass can be detached by removing the glass-retaining hardware.
+
+      （7～8ページ参照）
+      (See pages 7–8.)
+
+3. 調整箇所と調整方法
+3. Adjustment Points and Procedures
+
+  3－1　CPU基板(TBF-CPU)
+  3-1 CPU Board (TBF-CPU)
+
+    詳しくは本体扉部内のシールを参照してください。
+    For details, refer to the label located inside the unit's door.
+
+    シール
+    Label
+
+    CPU基板
+    CPU Board
+
+    横座標
+    Abscissas (A ... O)
+
+    縦座標
+    Ordinates (1 ... 7)
+
+    VR1 - 小 大
+          lo hi
+
+    イ）音量調整ボリューム（座標位置 D7）
+    a) Volume Adjustment Control (coordinate position D7)
+
+      時計方向にまわすと音量が大となり、反時計方向にまわすと小になります。調整は小型の⊖ドライバーで行ってください。
+      Turn it clockwise to increase the volume and counterclockwise to decrease it. Make the adjustment using a small flat-head screwdriver.
+
+    ロ）各種設定スイッチ（座標位置 C4）
+    b) Various Configuration Switches (coordinate position C4)
+
+    スイッチ　｜機能　                        ｜内容
+    Switch    | Function                      | Description
+
+    A　       ｜リプレー機能　                ｜リプレーゲームの有無
+    A         | Replay Function               | Enables or disables replay games
+
+    B，C　    ｜リプレー得点選択　            ｜組合わせにより、4種類選択可能
+    B,C       | Replay Score Selection        | Four settings selectable by switch combination
+
+    D，E　    ｜ボール数選択　                ｜組合わせにより、4種類選択可能
+    D,E       | Number of Balls Selection     | Four settings selectable by switch combination
+
+    F　       ｜ハンディブロックモード選択　  ｜ゲームセレクトがAゲームのときのハンディブロックが最初から4ヶ点滅する場合と、1面目は2ヶ点滅で、2面目以降が4ヶ点滅する場合との選択
+    F         | Handicap Block Mode Selection | Selects whether Game A begins with all four Handicap Blocks flashing from the start, or whether only two flash on the first screen and four flash from the second screen onward
+
+    G　       ｜ハンディブロック降下リミット　｜ゲームセレクトがAゲームのとき、ハンディブロックにボールをあてて、ブロック群が降下する段数を4段か8段かに選択
+    G         | Handicap Block Descent Limit  | In Game A, selects whether hitting a Handicap Block causes the block formation to descend by 4 rows or 8 rows.
+
+    H         ｜ラケット・モード選択          ｜ゲーム用ラケットと試験用ラケットとの選択
+    H         | Paddle Mode Selection         | Selects between the game paddle and the test paddle.
+
+--
+
+  3-2 ディスプレイテレビ (TBF-TV)
+  3-2 Display TV (TBF-TV)
+
+    注意；高電圧部分が数多くあり危険ですので、サービスマン以外の方はさわらないでください。
+    Caution: This unit contains many high-voltage parts and is dangerous, so do not touch it unless you are a service technician.
+
+    入力端子（VIDEO）
+    Input Terminal (VIDEO)
+
+    ⊕－芯線（白色）
+    + -- core wire (white)
+
+    ⊖－シールド側（黄色）
+    - -- shield side (yellow)
+
+    入力信号調整ボリューム
+    Input Signal Adjustment Control
+
+    コイルのコア調整は合成樹脂の六角調整棒で、ボリューム調整は小型の⊖ドライバーで行ってください。
+    Adjust the coil cores with a plastic hexagonal adjustment tool, and adjust the potentiometers with a small flat-head screwdriver.
+
+    センタリング・マグネット
+    Centering Magnet
+
+    画面位置調整
+    Screen Position Adjustment
+
+    V-HOLD
+    垂直同期
+    Vertical Sync
+
+    HEIGHT
+    画面縦サイズ
+    Picture Height
+
+    V.LIN
+
+    H-HOLD
+    水平同期
+    Horizontal Sync
+
+    BRIGHT
+    明るさ調整
+    Brightness Adjustment
+
+    WIDTH
+    画面横サイズ
+    Picture Width
+
+4. 機器の配線及び接続
+4. Equipment Wiring and Connections
+
+  CPU基板　TBF-CPU
+  CPU Board (TBF-CPU)
+
+  P1: 電源ユニット　TBF-PS
+  P1: Power Supply Unit (TBF-PS)
+
+  P2: ゲームカウンター
+  P2: Game Counter
+
+  P3: Unused
+
+  P4: コインスイッチ
+  P4: Coin Switch
+
+  P5: スピーカー
+  P5: Speaker
+      ディスプレイテレビ　TBF-TV
+      Display TV (TBF-TV)
+
+  P6: サブスイッチユニット
+  P6: Sub Switch Unit
+
+  P7/P8: メインスイッチユニット
+  P7/P8: Main Switch Unit
+
+--
+
+5. 各部の名称
+5. Names of Parts
+
+--
+
+6. 部品一覧表
+6. Parts List
+
+  部品No.      部品名称
+  Part No.     Part Name
+
+  01           テーブル
+  01           Table
+
+  02-1         ブラウン管アクリル　透明
+  02-1         CRT Acrylic Panel - Clear
+
+  02-2         〃　緑
+  02-2         CRT Acrylic Panel - Green
+
+  02-3         〃　青
+  02-3         CRT Acrylic Panel - Blue
+
+  03           テーブルガラス
+  03           Table Glass
+
+  04           テーブルガラス止メ金具
+  04           Table Glass Retainers
+
+  05-1         防水パッキング　大
+  05-1         Waterproof Gasket - Large
+
+  05-2         〃　小
+  05-2         Waterproof Gasket - Small
+
+  06           本体キャビネット
+  06           Main Unit Cabinet
+
+  07           テレビ取付金具
+  07           TV Mounting Bracket
+
+  08           コインボックス
+  08           Coinbox
+
+  09           コインロック錠
+  09           Coin Lock
+
+  10           コインセレクター
+  10           Coin Selector
+
+  11           脚部
+  11           Leg Assembly
+
+  12           メインスイッチパネル
+  12           Main Switch Panel
+
+  13           サブスイッチパネル
+  13           Sub Switch Panel
+
+  14-1         スイッチパネル取付右金具
+  14-1         Switch Panel Right Mounting Bracket
+
+  14-2         〃　左金具
+  14-2         Switch Panel Left Mounting Bracket
+
+  15           テレビ絶縁金具
+  15           TV Insulating Bracket
+
+  16           テレビ絶縁パネル
+  16           TV Insulating Panel
+
+  17           定格表示板
+  17           Rating Plate
+
+  18           コインボックス押エスポンジ
+  18           Coinbox Retaining Sponge
+
+  19           電磁シールドケース
+  19           Electromagnetic Shielding Case
+
+  20           スイッチカバー
+  20           Switch Cover
+
+  21           スピーカーパネル
+  21           Speaker Panel
+
+  22           ブラウン管目かくし板
+  22           CRT Masking Plate
+
+  23-1         遊び方シール
+  23-1         How-to-Play Sticker
+
+  23-2         メンテ用シール
+  23-2         Maintenance Sticker
+
+  23-3         音量シール
+  23-3         Volume Sticker
+
+  23-4         高圧注意シール
+  23-4         High-Voltage Warning Sticker
+
+  23-5         ￥100シール
+  23-5         ¥100 Sticker
+
+  23-6         アースシール
+  23-6         Ground Sticker
+
+  51           ディスプレイテレビ（TBF-TV）
+  51           Display TV (TBF-TV)
+
+  52           CPU基板ユニット（TBF-CPU）
+  52           CPU Board Unit (TBF-CPU)
+
+  53           電源ユニット（TBF-PS）
+  53           Power Supply Unit (TBF-PS)
+
+  54           コインスイッチ
+  54           Coin Switch
+
+  55           ゲームカウンター
+  55           Game Counter
+
+  56           ゲームセレクトスイッチ
+  56           Game Select Switch
+
+  57           プレイヤースイッチ
+  57           Player Switch
+
+  58           サーブスイッチ
+  58           Serve Switch
+
+  59           コントロールボリウム
+  59           Control Potentiometer
+
+  60           コントロールツマミ
+  60           Control Knob
+
+  61           ゲームセレクトツマミ
+  61           Game Select Knob
+
+  62           スピーカー
+  62           Speaker
+
+  63           スピーカー取付スペーサー
+  63           Speaker Mounting Spacer
+
+  64           CPU基板取付サポート
+  64           CPU Board Mounting Support
+
+  65           コードブッシング
+  65           Cord Bushing
+
+  66           コード保護エッジ
+  66           Cord Edge Protector
+
+  67           コード結束バンド
+  67           Cord Ties
+
+  68           アース用端子ネジ
+  68           Ground Terminal Screw
+
+  70           サーブスイッチ絶縁シート
+  70           Serve Switch Insulating Sheet
+
+  71           保護チューブ
+  71           Protective Tube
+
+  72           コード止メステッカー
+  72           Cord-Securing Sticker
+
+  H-1          P1電源ハーネス
+  H-1          P1 Power Harness
+
+  H-2          P2ゲームカウンターハーネス
+  H-2          P2 Game Counter Harness
+
+  H-4          P4コインハーネス
+  H-4          P4 Coin Harness
+
+  H-5A         P5テレビスピーカーハーネスA
+  H-5A         P5 TV/Speaker Harness A
+
+  H-5B         スピーカーハーネスB
+  H-5B         Speaker Harness B
+
+  H-6A         P6サブパネルハーネスA
+  H-6A         P6 Sub Panel Harness A
+
+  H-6B         サブパネルハーネスB
+  H-6B         Sub Panel Harness B
+
+  H-7A         P7メインパネルハーネスA
+  H-7A         P7 Main Panel Harness A
+
+  H-7B         メインパネルハーネスB
+  H-7B         Main Panel Harness B
+
+  H-8A         P8ゲームセレクトハーネスA
+  H-8A         P8 Game Select Harness A
+
+  H-8B         ゲームセレクトハーネスB
+  H-8B         Game Select Harness B
+
+  H-9          プラグ付ACコード
+  H-9          AC Power Cord with Plug
+
+--
+
+7. 部品価格表
+7. Parts Price List
+
+ 部品No. ｜部品名称                   ｜単価（円）        ｜備考
+Part No. | Part Name                  | Unit Price (yen) | Note
+
+   03    ｜テーブルガラス             ｜     ¥5,200      ｜
+   03    | Table Glass                | 
+
+   04    ｜テーブルガラス止メ金具      ｜     ¥240        ｜
+   04    | Table Glass Retainers      |
+
+   05    ｜防水パッキング             ｜     ¥200        ｜
+   05    | Waterproof Gasket          |
+
+   09    ｜コインロック錠             ｜     ¥1,150      ｜
+   09    | Coin Lock                  |
+
+   12    ｜メインスイッチパネル        ｜     ¥1,800     ｜
+   12    | Main Switch Panel          |
+
+   13    ｜サブスイッチパネル          ｜     ¥1,800     ｜
+   13    | Sub Switch Panel           |
+
+   22    ｜ブラウン管目かくし板        ｜     ¥300       ｜
+   22    | CRT Masking Plate          |
+
+   51    ｜ディスプレイテレビ（TBF-TV）｜    ¥35,000     ｜修理可能
+   51    | Display Television(TBF-TV) |                 | Repairable
+
+   52    ｜CPU基板（TBF-CPU）         ｜    ¥122,000    ｜修理可能
+   52    | CPU Board(TBF-CPU)         |                 | Repairable
+
+   53    ｜電源ユニット（TBF-PS）     ｜    ¥35,000      ｜修理可能
+   53    | Power Supply Unit (TBF-PS) |                 | Repairable
+
+   54    ｜コインスイッチ             ｜     ¥900        ｜
+   54    | Coin Switch                |
+
+   55    ｜ゲームカウンター            ｜     ¥3,200     ｜
+   55    | Game Counter               |
+
+   56    ｜ゲームセレクトスイッチ      ｜     ¥450       ｜
+   56    | Game Select Switch         |
+
+   57    ｜プレイヤースイッチ         ｜     ¥420        ｜
+   57    | Player Switch              |
+
+   58    ｜サーブスイッチ             ｜     ¥600        ｜
+   58    | Serve Switch               |
+
+   59    ｜コントロールボリウム        ｜     ¥600       ｜
+   59    | Control Potentiometer      |
+
+   60    ｜コントロールツマミ          ｜     ¥320       ｜
+   60    | Control Knob               |
+
+   61    ｜ゲームセレクトツマミ        ｜     ¥560       ｜
+   61    | Game Select Knob           |
+
+   62    ｜スピーカー                  ｜     ¥600       ｜
+   62    | Speaker                    |
+
+
+※価格を変更する事があります。
+※ Prices are subject to change.
+
+S53.11.
+November 1978.
+
+--
+
+任天堂レジャーシステム
+Nintendo Leisure System
+
+本社 〒101 東京都千代田区神田須田町1-22
+  TEL 03(254)1647
+Head Office  1-22 Kanda-Sudachō, Chiyoda-ku, Tokyo 101
+  TEL: 03 (254) 1647
+関西支社 〒542 大阪市南区長堀橋筋1丁目32
+　TEL 06(245)4155
+Kansai Branch  1-32 Nagahoribashisuji, Minami-ku, Osaka 542
+  TEL: 06 (245) 4155
+名古屋営業所 〒451 名古屋市西区菊井町29番地
+  TEL 052(571)1068
+Nagoya Sales Office  29 Yabushita-chō, Nishi-ku, Nagoya 451
+  TEL: 052 (571) 1068
